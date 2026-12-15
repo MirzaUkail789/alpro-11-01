@@ -1,203 +1,239 @@
 # <h1 align="center">Tugas Pendahuluan Modul [Nomor Modul] - [Judul Modul/Topik]</h1>
 <p align="center">Mirza Ukail Falah Triyarso - 109092600006</p>
 
-### 1. Lulus.go
+### 1. sekolah.go
 
 ```go
 package main
 
 import "fmt"
 
-func main() {
-	var nilai int
+const NMAX int = 1001
 
-	for {
-		fmt.Print("Masukkan nilai Anda: ")
-		fmt.Scan(&nilai)
+type tabMurid [NMAX]string
 
-		if nilai == -1 {
-			fmt.Println("Program selesai.")
-			break
-		}
-
-		if nilai >= 60 {
-			fmt.Println("Anda lulus ujian.")
-		} else {
-			fmt.Println("Anda tidak lulus ujian.")
+func cariMurid(T tabMurid, n int, nama string, posisi *int, ketemu *bool) {
+	*ketemu = false
+	*posisi = 0
+	for i := 0; i < n && !*ketemu; i++ {
+		if T[i] == nama {
+			*ketemu = true
+			*posisi = i + 1
 		}
 	}
 }
-```
 
-##### Output
-<!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/06-perulangan-while-loop-dan-repeat/tp/lulus/output.png)
-
-
-#### Deskripsi
-Program lulus.go adalah program Go sederhana yang menentukan kelulusan ujian berdasarkan nilai yang dimasukkan pengguna. Program berjalan dalam perulangan tak terbatas dan terus meminta nilai sampai pengguna memasukkan -1 sebagai tanda berhenti. Untuk setiap nilai, jika nilai 60 ke atas program menampilkan "Anda lulus ujian.", dan jika di bawah 60 menampilkan "Anda tidak lulus ujian." Program ini belum memiliki validasi masukan, sehingga nilai di luar rentang wajar tetap diproses dan masukan berupa huruf dapat menimbulkan perilaku yang tidak diharapkan.
-
-### 2. deret.go
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-	var n, sum int
-
-	fmt.Print("Masukkan nilai n: ")
-	fmt.Scan(&n)
-
-	i := 1
-	sum = 0
-
-	for i <= n {
-		sum += i
-		i++
+func hitungHuruf(T tabMurid, n int, h byte, jumlah *int) {
+	*jumlah = 0
+	for i := 0; i < n; i++ {
+		if len(T[i]) > 0 && T[i][0] == h {
+			*jumlah++
+		}
 	}
-
-	fmt.Println(sum)
 }
-```
-
-##### Output
-<!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/06-perulangan-while-loop-dan-repeat/tp/deret/output.png)
-
-
-#### Deskripsi
-Program deret.go adalah program Go sederhana yang menghitung jumlah deret bilangan bulat dari 1 sampai n, yaitu 1 + 2 + 3 + ... + n, dengan n dimasukkan oleh pengguna. Program menggunakan variabel sum sebagai penampung hasil dan variabel i sebagai penghitung dalam perulangan for i <= n, yang menambahkan nilai i ke sum pada setiap putaran. Setelah perulangan selesai, program menampilkan total penjumlahan; misalnya untuk n = 5 hasilnya 15. Jika n bernilai 0 atau negatif, hasilnya 0, dan program belum memiliki validasi masukan sehingga input berupa huruf dapat menghasilkan keluaran 0.
-
-### 3. duaterendah.go
-
-```go
-package main
-
-import "fmt"
 
 func main() {
+	var T tabMurid
 	var n int
+	var nama string
+
 	fmt.Scan(&n)
+	for i := 0; i < n; i++ {
+		fmt.Scan(&T[i])
+	}
+	fmt.Scan(&nama)
 
-	var nama, min1Nama, min2Nama string
-	var nilai, min1Nilai, min2Nilai int
+	var posisi, jumlah int
+	var ketemu bool
 
-	i := 1
-	for i <= n {
-		fmt.Scan(&nama, &nilai)
-
-		if i == 1 {
-			min1Nilai = nilai
-			min1Nama = nama
-			min2Nilai = nilai
-			min2Nama = nama
-		} else {
-			if nilai < min1Nilai {
-				min2Nilai = min1Nilai
-				min2Nama = min1Nama
-				min1Nilai = nilai
-				min1Nama = nama
-			} else if min1Nilai == min2Nilai || nilai < min2Nilai {
-				if min1Nilai == min2Nilai && nilai > min1Nilai {
-					min2Nilai = nilai
-					min2Nama = nama
-				} else if nilai != min1Nilai && (nilai < min2Nilai || min1Nilai == min2Nilai) {
-					min2Nilai = nilai
-					min2Nama = nama
-				}
-			}
-		}
-		i++
+	cariMurid(T, n, nama, &posisi, &ketemu)
+	if ketemu {
+		fmt.Printf("Murid terdaftar dan berada di urutan absen ke-%d\n", posisi)
+	} else {
+		fmt.Println("Murid tidak terdaftar")
 	}
 
-	fmt.Println(min1Nama)
-	fmt.Println(min2Nama)
-}   
+	h := nama[0]
+	hitungHuruf(T, n, h, &jumlah)
+	fmt.Printf("Jumlah murid dengan huruf awal %c: %d\n", h, jumlah)
+}
 ```
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/06-perulangan-while-loop-dan-repeat/tp/duaterendah/output.png)
+![Screenshot Output Unguided](/praktikum/10-fungsi-dan-prosedur/tp/prosedur/sekolah/output.png)
 
 
 #### Deskripsi
-Program duaterendah.go adalah program Go sederhana yang mencari dua orang dengan nilai terendah dari sejumlah n data berupa nama dan nilai. Program menyimpan data terendah pertama (min1Nama, min1Nilai) dan terendah kedua (min2Nama, min2Nilai), yang diperbarui pada setiap putaran perulangan for i <= n melalui percabangan if-else. Nilai yang sama persis dengan nilai terendah pertama tidak dianggap sebagai terendah kedua. Di akhir program, hanya nama yang ditampilkan: nama terendah pertama di baris pertama dan nama terendah kedua di baris kedua. Misalnya, dari data Andi 80, Budi 70, Cici 90, dan Dedi 60, hasilnya adalah Dedi lalu Budi. Jika n = 1 atau semua nilai sama, kedua keluaran berisi nama yang sama, dan program belum memiliki validasi masukan.
+Program ini mencari seorang murid di daftar absen, lalu menghitung berapa murid yang namanya diawali huruf yang sama dengan nama yang dicari.
+## 1. Deklarasi Awal
+ 
+```go
+const NMAX int = 1001
+type tabMurid [NMAX]string
+```
+ 
+- `NMAX` adalah kapasitas maksimum array (1001 elemen).
+- `tabMurid` adalah tipe baru berupa array berisi 1001 string, dipakai untuk menyimpan nama-nama murid.
+## 2. Fungsi `cariMurid`
+ 
+```go
+func cariMurid(T tabMurid, n int, nama string, posisi *int, ketemu *bool)
+```
+ 
+Fungsi ini melakukan **sequential search** (pencarian berurutan).
+ 
+- `T` adalah array nama murid, `n` jumlah murid yang sebenarnya, dan `nama` nama yang dicari.
+- `posisi` dan `ketemu` adalah **pointer**, sehingga nilainya bisa diubah dari dalam fungsi dan hasilnya terbawa keluar (seperti parameter output).
+Cara kerjanya:
+ 
+1. Awalnya `ketemu = false` dan `posisi = 0`.
+2. Loop berjalan dari indeks 0 sampai `n-1`, dan berhenti lebih awal jika `ketemu` sudah `true`.
+3. Jika `T[i] == nama`, maka `ketemu = true` dan `posisi = i + 1`. Ditambah 1 karena indeks array mulai dari 0, sedangkan nomor absen mulai dari 1.
+## 3. Fungsi `hitungHuruf`
+ 
+```go
+func hitungHuruf(T tabMurid, n int, h byte, jumlah *int)
+```
+ 
+Fungsi ini menghitung berapa nama yang **huruf pertamanya** sama dengan `h`.
+ 
+- `jumlah` direset ke 0, lalu setiap nama diperiksa.
+- `len(T[i]) > 0` memastikan string tidak kosong sebelum mengakses `T[i][0]`, supaya tidak terjadi error *index out of range*.
+- `T[i][0] == h` membandingkan karakter pertama (bertipe `byte`) dengan `h`.
+## 4. Fungsi `main`
+ 
+1. Membaca `n` (jumlah murid).
+2. Membaca `n` nama murid ke dalam array `T`.
+3. Membaca `nama` yang ingin dicari.
+4. Memanggil `cariMurid`, lalu mencetak hasil:
+   - Jika ketemu: `Murid terdaftar dan berada di urutan absen ke-X`
+   - Jika tidak: `Murid tidak terdaftar`
+5. Mengambil huruf pertama nama yang dicari (`h := nama[0]`), memanggil `hitungHuruf`, lalu mencetak jumlahnya dengan `%c` (format karakter).
 
-### 4. biaya.go
+### 2. penduduk.go
 
 ```go
 package main
 
 import "fmt"
 
+const NMAX int = 1000
+
+type penduduk struct {
+	nama  string
+	tahun int
+	kota  string
+}
+
+type tabPenduduk [NMAX]penduduk
+
+func cariTahun(T tabPenduduk, n, th int, idx *int) {
+	*idx = -1
+	for i := 0; i < n && *idx == -1; i++ {
+		if T[i].tahun == th {
+			*idx = i
+		}
+	}
+}
+
+func tertuaTermuda(T tabPenduduk, n int, tua, muda *penduduk) {
+	*tua = T[0]
+	*muda = T[0]
+	for i := 1; i < n; i++ {
+		if T[i].tahun < tua.tahun {
+			*tua = T[i]
+		}
+		if T[i].tahun > muda.tahun {
+			*muda = T[i]
+		}
+	}
+}
+
 func main() {
-	var n int
-	fmt.Print("Masukkan tahun ke-n: ")
+	var T tabPenduduk
+	var n, th, idx int
+	var tua, muda penduduk
+
 	fmt.Scan(&n)
+	for i := 0; i < n; i++ {
+		fmt.Scan(&T[i].nama, &T[i].tahun, &T[i].kota)
+	}
+	fmt.Scan(&th)
 
-	// Biaya awal pada tahun ke-1
-	var biaya float64 = 10000000
-
-	i := 1
-	for i < n {
-		biaya = biaya + (biaya * 0.06)
-		i++
+	cariTahun(T, n, th, &idx)
+	if idx != -1 {
+		fmt.Printf("%s %d %s ditemukan di index ke-%d\n",
+			T[idx].nama, T[idx].tahun, T[idx].kota, idx)
+	} else {
+		fmt.Println("Data tidak ditemukan")
 	}
 
-	fmt.Printf("%.0f\n", biaya)
+	tertuaTermuda(T, n, &tua, &muda)
+	fmt.Printf("Penduduk tertua: %s (%d)\n", tua.nama, tua.tahun)
+	fmt.Printf("Penduduk termuda: %s (%d)\n", muda.nama, muda.tahun)
 }
 ```
 
 ##### Output
 <!-- Path relatif dari readme.md ke folder unguided/[nama_soal]/output.png, contoh: -->
-![Screenshot Output Unguided](/praktikum/06-perulangan-while-loop-dan-repeat/tp/biaya/output.png)
+![Screenshot Output Unguided](/praktikum/10-fungsi-dan-prosedur/tp/prosedur/penduduk/output.png)
 
 
 #### Deskripsi
-Program ini adalah program Go sederhana yang menghitung biaya pada tahun ke-n, dimulai dari 10.000.000 pada tahun pertama dengan kenaikan 6% setiap tahun. Program menyimpan biaya dalam variabel biaya bertipe float64, lalu menggunakan perulangan for i < n untuk menambahkan 6% ke biaya sebanyak n - 1 kali. Hasil akhir ditampilkan tanpa angka desimal dengan %.0f. Misalnya, n = 1 menghasilkan 10000000, n = 2 menghasilkan 10600000, dan n = 3 menghasilkan 11236000. Jika n bernilai 0 atau negatif, hasilnya tetap 10000000, dan program belum memiliki validasi masukan sehingga input berupa huruf membuat n tetap 0.
+Program ini menyimpan data penduduk (nama, tahun lahir, kota), mencari penduduk berdasarkan tahun lahir, lalu menentukan penduduk tertua dan termuda.
+
+## 1. Deklarasi Awal
+ 
+```go
+const NMAX int = 1000
+ 
+type penduduk struct {
+	nama  string
+	tahun int
+	kota  string
+}
+ 
+type tabPenduduk [NMAX]penduduk
+```
+ 
+- `NMAX` adalah kapasitas maksimum array (1000 data).
+- `penduduk` adalah **struct** yang menggabungkan tiga data: `nama`, `tahun` (tahun lahir), dan `kota`.
+- `tabPenduduk` adalah array berisi 1000 struct `penduduk`.
+## 2. Fungsi `cariTahun`
+ 
+```go
+func cariTahun(T tabPenduduk, n, th int, idx *int)
+```
+ 
+Fungsi ini melakukan **sequential search** berdasarkan tahun lahir.
+ 
+1. `*idx` diisi `-1` sebagai tanda "belum ketemu".
+2. Loop berjalan dari 0 sampai `n-1`, dan berhenti lebih awal jika `*idx` sudah bukan `-1`.
+3. Jika `T[i].tahun == th`, maka `*idx = i`.
+Karena loop berhenti di kecocokan pertama, yang dikembalikan hanya **data pertama** dengan tahun tersebut. Perlu diingat juga bahwa `idx` adalah **indeks array (mulai dari 0)**, bukan nomor urut seperti di program sebelumnya (`i + 1`).
+ 
+## 3. Fungsi `tertuaTermuda`
+ 
+```go
+func tertuaTermuda(T tabPenduduk, n int, tua, muda *penduduk)
+```
+ 
+Fungsi ini mencari nilai minimum dan maksimum dari tahun lahir.
+ 
+1. `*tua` dan `*muda` sama-sama diisi `T[0]` sebagai nilai awal.
+2. Loop dimulai dari `i = 1`, lalu membandingkan:
+   - Jika `T[i].tahun < tua.tahun`, maka `*tua = T[i]`. Tahun lahir lebih kecil berarti **lebih tua**.
+   - Jika `T[i].tahun > muda.tahun`, maka `*muda = T[i]`. Tahun lahir lebih besar berarti **lebih muda**.
+`tua` dan `muda` adalah pointer ke struct, sehingga seluruh data (nama, tahun, kota) ikut tersalin ke variabel di `main`. Go otomatis melakukan dereferensi, jadi `tua.tahun` boleh ditulis tanpa `(*tua).tahun`.
+ 
+## 4. Fungsi `main`
+ 
+1. Membaca `n` (jumlah penduduk).
+2. Membaca `n` data, masing-masing berisi nama, tahun, dan kota.
+3. Membaca `th` (tahun yang dicari).
+4. Memanggil `cariTahun`, lalu mencetak data yang ditemukan beserta indeksnya, atau `Data tidak ditemukan`.
+5. Memanggil `tertuaTermuda`, lalu mencetak penduduk tertua dan termuda.
 
 ## Kesimpulan
-### Perulangan Gaya `while` pada Go
-
-Go tidak memiliki kata kunci `while`. Sebagai gantinya, Go memakai `for` yang hanya berisi kondisi. Bentuk ini sebenarnya sama dengan perulangan `for` tiga komponen (inisialisasi, kondisi, dan post statement), hanya saja letak komponennya dipisah. Variabel awal dideklarasikan sebelum perulangan, kata kunci `for` hanya memegang kondisi, dan pembaruan nilai ditulis di dalam badan perulangan.
-
-```go
-i := 1
-for i <= 5 {
-	fmt.Println(i)
-	i++
-}
-```
-
-Blok perulangan akan terus dijalankan selama kondisinya bernilai `true`, dan berhenti begitu kondisinya menjadi `false`. Karena kondisi diperiksa sebelum badan perulangan dijalankan, badan perulangan bisa saja tidak berjalan sama sekali jika kondisinya sudah `false` sejak awal.
-
-### Perulangan Gaya `repeat-until` pada Go
-
-Go juga dapat meniru pola `repeat-until`. Bentuknya adalah `for` tanpa kondisi, dan syarat berhentinya ditaruh di dalam blok melalui `if` dan `break`.
-
-```go
-for {
-	// proses yang diulang
-
-	if kondisiBerhenti {
-		break
-	}
-}
-```
-
-Badan perulangan selalu dijalankan minimal satu kali, karena pengecekan baru dilakukan setelah proses selesai. Jika `kondisiBerhenti` bernilai `true`, `break` dijalankan dan perulangan berakhir. Jika `false`, perulangan kembali ke awal dan terus berjalan sampai kondisi tersebut terpenuhi.
-
-Dengan demikian, titik berhenti perulangan ini berada di dalam badan perulangan itu sendiri. Jika pernyataan `if` dan `break` tidak ada atau kondisinya tidak pernah terpenuhi, program akan masuk ke *infinite loop*, yaitu perulangan yang tidak pernah berhenti.
-
-### Perbandingan Singkat
-
-| Aspek | Gaya `while` | Gaya `repeat-until` |
-|---|---|---|
-| Bentuk | `for kondisi { ... }` | `for { ... if kondisi { break } }` |
-| Pengecekan kondisi | Sebelum badan perulangan | Setelah badan perulangan |
-| Minimal dijalankan | 0 kali | 1 kali |
-| Perulangan berhenti saat | Kondisi bernilai `false` | Kondisi `break` bernilai `true` |
-
-Contoh `repeat-until` ini sama dengan program `lulus.go`, yang menggunakan `for` tanpa kondisi dan berhenti lewat `if nilai == -1 { break }`. 
+Prosedur adalah subprogram yang tidak mengembalikan nilai melalui return, namun tetap dapat mengubah nilai variabel di luar subprogram melalui parameter pointer yang ditandai dengan * pada tipe data parameternya. Prosedur berguna untuk memecah logika program menjadi bagian-bagian kecil dan dapat menghasilkan lebih dari satu keluaran sekaligus, seperti pada prosedur cariMurid yang menghasilkan posisi dan ketemu.
